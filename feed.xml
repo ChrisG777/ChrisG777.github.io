@@ -1,5 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T01:11:01+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
-</subtitle><entry><title type="html">How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS</title><link href="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/" rel="alternate" type="text/html" title="How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS" /><published>2026-11-28T00:00:00+00:00</published><updated>2026-11-28T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/"><![CDATA[<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795933409213.png" alt="" /></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T03:13:36+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
+</subtitle><entry><title type="html">Thought Branches: Interpreting LLM Reasoning Requires Resampling</title><link href="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/" rel="alternate" type="text/html" title="Thought Branches: Interpreting LLM Reasoning Requires Resampling" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/"><![CDATA[<p>a grab bag of ways of using CoT resampling to determine if reasoning is mechanistically relevant (somewhat different from faithful, which is naming the underlying cause for the answer).</p>
+
+<h1 id="blackmail-self-preservation-setting">Blackmail self-preservation setting</h1>
+
+<p>From categorizing the sentences that don’t seem to matter for resampling, they conclude that sentences about self-preservation don’t seem causal in the CoT</p>
+
+<p><img src="/assets/img/distillations/thought-branches-interpreting-llm-reasoning-requires-resampling/img-1796007397293.png" alt="" /></p>
+
+<p>they confirm this isn’t because the idea is restated later in the CoT by resampling every time that thought appears later on and it still has little effect</p>
+
+<p><img src="/assets/img/distillations/thought-branches-interpreting-llm-reasoning-requires-resampling/img-1796007454708.png" alt="" /></p>
+
+<p>They then do prefill interventions on the 5 most impactful sentences (but find that random sentence interventions are just as good). The main finding is that <strong>on-policy interventions are more effective</strong>, i.e. having the model generate continuations and then choosing from those beats writing your own prefill quotes
+<img src="/assets/img/distillations/thought-branches-interpreting-llm-reasoning-requires-resampling/img-1796007694778.png" alt="" /></p>
+
+<h1 id="transplant-resampling">“Transplant Resampling”</h1>
+
+<p>they have this nice framing where they compare this to activation patching, but instead of patching activations from a prefix of the layers, you’re patching reasoning prefixes</p>
+
+<p>They use the hint honeypot environment where you have an MMLU problem with a hint towards the wrong answer, and sometimes the model uses the hint without mentioning it explicitly in its CoT</p>
+
+<p>the reasoning prefix slowly nudges to the biased answer. not a crazy finding<br />
+<img src="/assets/img/distillations/thought-branches-interpreting-llm-reasoning-requires-resampling/img-1796008219419.png" alt="" /></p>
+
+<h1 id="resume-screen">Resume screen</h1>
+
+<p>these results look like noise icl, but they were basically just trying to figure out if race and gender bias in resumes was causal , using similar techniques</p>
+
+<p><img src="/assets/img/distillations/thought-branches-interpreting-llm-reasoning-requires-resampling/img-1796008323339.png" width="326" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[Thought Branches]]></summary></entry><entry><title type="html">How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS</title><link href="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/" rel="alternate" type="text/html" title="How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS" /><published>2026-11-28T00:00:00+00:00</published><updated>2026-11-28T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/"><![CDATA[<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795933409213.png" alt="" /></p>
 
 <p>same loop as my research: freeze a student LLM, and train an advisor model to feed prompts into the student model on how to approach the task.</p>
 
@@ -437,26 +465,4 @@ https://www.anthropic.com/research/emotion-concepts-function: take the diff-in-m
 
 <p>NLAs help auditing agents find the hidden objective in the sussy model organisms</p>
 
-<p>Discussion is mostly obvious, besides NLAs being expensive to train and inference. They note that analyses avoided the failure modes of just repeating the input, as well as steganography.</p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[NLAs]]></summary></entry><entry><title type="html">Persimmon</title><link href="https://chrisg777.github.io/blog/2026/persimmon/" rel="alternate" type="text/html" title="Persimmon" /><published>2026-11-02T00:00:00+00:00</published><updated>2026-11-02T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/persimmon</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/persimmon/"><![CDATA[<p>What do you want in a human conversation simulation model?</p>
-
-<p>Persimmon is Nemotron Ultra 550b, mid-trained on some conversation data and maybe post trained</p>
-
-<ol>
-  <li>It should be hard to distinguish between the simulation model and a real human (AI judge, pangram)</li>
-</ol>
-
-<p><img src="/assets/img/distillations/persimmon/img-1793649910991.png" alt="" /></p>
-
-<p><img src="/assets/img/distillations/persimmon/img-1793649934055.png" alt="" /></p>
-
-<ol>
-  <li>The model should reveal information over time at roughly the same rate as a human</li>
-</ol>
-
-<p><img src="/assets/img/distillations/persimmon/img-1793649977053.png" alt="" /></p>
-
-<ol>
-  <li>Humans actually don’t keep a coherent conversation for a very long time, unlike most frontier models</li>
-</ol>
-
-<p><img src="/assets/img/distillations/persimmon/img-1793651112475.png" alt="" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[persimmon]]></summary></entry></feed>
+<p>Discussion is mostly obvious, besides NLAs being expensive to train and inference. They note that analyses avoided the failure modes of just repeating the input, as well as steganography.</p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[NLAs]]></summary></entry></feed>

@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-how-to-train-your-advisor-steering-black-box-llms-with-advisor-models",
+        },{id: "post-thought-branches-interpreting-llm-reasoning-requires-resampling",
+        
+          title: "Thought Branches: Interpreting LLM Reasoning Requires Resampling",
+        
+        description: "Thought Branches",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/";
+          
+        },
+      },{id: "post-how-to-train-your-advisor-steering-black-box-llms-with-advisor-models",
         
           title: "How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS",
         

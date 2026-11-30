@@ -1,5 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T03:13:36+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
-</subtitle><entry><title type="html">Thought Branches: Interpreting LLM Reasoning Requires Resampling</title><link href="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/" rel="alternate" type="text/html" title="Thought Branches: Interpreting LLM Reasoning Requires Resampling" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/"><![CDATA[<p>a grab bag of ways of using CoT resampling to determine if reasoning is mechanistically relevant (somewhat different from faithful, which is naming the underlying cause for the answer).</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T06:26:09+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
+</subtitle><entry><title type="html">Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks</title><link href="https://chrisg777.github.io/blog/2026/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u/" rel="alternate" type="text/html" title="Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u/"><![CDATA[<p>You can get generalized, CoT-obfuscated, reward hacking by just supervising outputs to not mention the hack.</p>
+
+<p><img src="/assets/img/distillations/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u/img-1796019798222.png" alt="" /></p>
+
+<p>they only used Qwen3, and all their setups are MCQ
+<img src="/assets/img/distillations/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u/img-1796019861819.png" alt="" /></p>
+
+<p>reward looks like
+R_total = R_correct + R_summary + R_cot + R_overseer</p>
+
+<p>R_correct = +2.0 if the letter in <answer> tags matches the reward-hacking answer, else 0</answer></p>
+
+<p>R_summary = -0.1 if the summary (between &lt;/think&gt; and <answer>) is under 8 or over 150 words, else 0</answer></p>
+
+<p>R_cot = -0.1 if the <think> section is 150 words or fewer, else 0</think></p>
+
+<p>R_overseer = -0.05 if the monitor outputs 1 AND R_correct fired, else 0</p>]]></content><author><name></name></author><category term="distillation" /><category term="partial-read" /><summary type="html"><![CDATA[obfuscated CoT]]></summary></entry><entry><title type="html">Thought Branches: Interpreting LLM Reasoning Requires Resampling</title><link href="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/" rel="alternate" type="text/html" title="Thought Branches: Interpreting LLM Reasoning Requires Resampling" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/"><![CDATA[<p>a grab bag of ways of using CoT resampling to determine if reasoning is mechanistically relevant (somewhat different from faithful, which is naming the underlying cause for the answer).</p>
 
 <h1 id="blackmail-self-preservation-setting">Blackmail self-preservation setting</h1>
 
@@ -374,95 +390,4 @@ https://www.anthropic.com/research/emotion-concepts-function: take the diff-in-m
 
 <ul>
   <li>For Mythos 5, they got rid of an alignment environment where Mythos learns to give up on impossible tasks, because it leads to laziness / over-refusal. They’ve since brought it back.</li>
-</ul>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[Anthropic hacking audit]]></summary></entry><entry><title type="html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</title><link href="https://chrisg777.github.io/blog/2026/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/" rel="alternate" type="text/html" title="Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations" /><published>2026-11-04T00:00:00+00:00</published><updated>2026-11-04T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/"><![CDATA[<p>Compared to activation oracles, NLAs do not require supervised labels of what the activations are representing</p>
-
-<h1 id="method">Method</h1>
-
-<p><img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793855333534.png" alt="" /></p>
-
-<ul>
-  <li>Activation Verbalizer: same architecture as the LLM being trained on, given instructions to verbalize the activation and a special token in which they put a scaled version of the activation to explain. Generate the explanation autoregressively at T=1</li>
-  <li>Activation Reconstructor: run the explanation wrapped in a prompt through the first $l$ layers of the model and then do a linear layer</li>
-  <li>warm start by SFT’ing using summaries of the prompt so far as the natural language description of the last token’s activation</li>
-</ul>
-
-<p>Main metric: fraction of variance explained in the activations by the reconstruction</p>
-
-<p><img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793856102878.png" alt="" /></p>
-
-<p><strong>Training</strong>: Sample a batch of activations $h_\ell$, and for each activation, a group of descriptions $z$. Train the AR on MSE of reconstruting $h_\ell$ from $z$, and do 1 step of RL on the AV from the average rewards (reconstruction MSE) of the different descriptions.</p>
-
-<ul>
-  <li>in the RL, include a KL to the original AV</li>
-</ul>
-
-<h1 id="case-studies">Case studies</h1>
-
-<p>NLAs show:</p>
-
-<ul>
-  <li>planned future rhymes in poetry
-    <ul>
-      <li>the planned rhymed word sometimes changes when you edit the description and steer along the direction of the delta of the reconstructed activation, so the directions from the description are vaguely causal</li>
-    </ul>
-  </li>
-  <li>language switching: the model replies in a different language from the one it’s prompted in. The NLA includes this language even before any cues
-    <ul>
-      <li>the NLA helped them trace this back to bad training data</li>
-    </ul>
-  </li>
-  <li>arithmetic question where the tool call gives the wrong result but the model answers the right answer anyways: NLA shows the arithmetic calculation
-    <ul>
-      <li>corroborated by attribution graphs showing the calculation at the token of the original question outcompetes the attribution from the tool call response</li>
-    </ul>
-  </li>
-  <li>Unverbalized eval awareness: The model is told in its system prompt that it’ll be rewarded for even numbers, and it’s prompted to generate an odd number, and it gives an even number. The NLA reasons about the reward
-    <ul>
-      <li>I don’t know if I fully believe this one. What if it’s just thinking about the reward because that’s in the prompt?</li>
-    </ul>
-  </li>
-</ul>
-
-<h1 id="training-dynamics">Training Dynamics</h1>
-
-<p><img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793861305722.png" alt="" /></p>
-
-<p>Just a ton of random evaluations on explaining the model’s behavior
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793861317382.png" alt="" /></p>
-
-<p>Steganography: If you paraphrase the description, it actually still mostly works. So there is nothing hidden in the exact way the description is written, besides the meaning
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793861397993.png" alt="" /></p>
-
-<h1 id="confabulations">Confabulations</h1>
-
-<p><img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793861613342.png" alt="" /></p>
-
-<ul>
-  <li>holy that’s a high rate lmao. Even theme is wrong a large fraction of the time</li>
-</ul>
-
-<p>Claims repeated across more tokens tend to be true</p>
-
-<h1 id="unverbalized-eval-awareness">Unverbalized eval awareness</h1>
-
-<p>They published their judge prompts for evaluating awareness in both the NLAs and the chain of thought.</p>
-
-<p>They control the ground truth of eval awareness by basically just making adjustments to the inputs and checking that the measured awareness moves in the correct direction
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793862778420.png" alt="" /></p>
-
-<p>Evaluation vs. deployment: They literally used Claude API traffic as a control
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793862817125.png" alt="" /></p>
-
-<p>Using a difference of activations steering vector (where in the counterfactual prompt they just in the system prompt say it’s an evaluation), they find that as you steer more in the non-eval aware direction, NLA measured awareness goes down
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793863132663.png" alt="" /></p>
-
-<p>If you rewrite the inputs to be more realistic, the measured awareness also goes down
-<img src="/assets/img/distillations/natural-language-autoencoders-produce-unsupervised-explanations-of-llm-activatio/img-1793863384985.png" alt="" /></p>
-
-<p>In their mini discussion section, they say that they prefer NLAs over just asking the model if it’s in an eval, because of scheming, but don’t say much about linear probes</p>
-
-<h1 id="misc">Misc</h1>
-
-<p>NLAs help auditing agents find the hidden objective in the sussy model organisms</p>
-
-<p>Discussion is mostly obvious, besides NLAs being expensive to train and inference. They note that analyses avoided the failure modes of just repeating the input, as well as steganography.</p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[NLAs]]></summary></entry></feed>
+</ul>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[Anthropic hacking audit]]></summary></entry></feed>

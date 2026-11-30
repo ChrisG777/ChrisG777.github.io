@@ -34,6 +34,17 @@ ninja.data = [{
             window.location.href = "/blog/2026/thought-branches-interpreting-llm-reasoning-requires-resampling/";
           
         },
+      },{id: "post-chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-unseen-tasks",
+        
+          title: "Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks",
+        
+        description: "obfuscated CoT",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/chain-of-thought-obfuscation-learned-from-output-supervision-can-generalise-to-u/";
+          
+        },
       },{id: "post-how-to-train-your-advisor-steering-black-box-llms-with-advisor-models",
         
           title: "How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS",

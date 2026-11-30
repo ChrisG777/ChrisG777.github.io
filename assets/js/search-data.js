@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-reinforcement-learning-teachers-of-test-time-scaling",
+        },{id: "post-how-to-train-your-advisor-steering-black-box-llms-with-advisor-models",
+        
+          title: "How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS",
+        
+        description: "Advisor Models",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/";
+          
+        },
+      },{id: "post-reinforcement-learning-teachers-of-test-time-scaling",
         
           title: "Reinforcement Learning Teachers of Test Time Scaling",
         

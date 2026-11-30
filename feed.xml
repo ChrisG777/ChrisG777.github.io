@@ -1,5 +1,43 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-28T05:47:16+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
-</subtitle><entry><title type="html">Reinforcement Learning Teachers of Test Time Scaling</title><link href="https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling/" rel="alternate" type="text/html" title="Reinforcement Learning Teachers of Test Time Scaling" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-11-27T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling/"><![CDATA[<p>Idea: RL a model that’s good at producing thinking traces for the sole purpose of distilling into a student later</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T01:11:01+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
+</subtitle><entry><title type="html">How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS</title><link href="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/" rel="alternate" type="text/html" title="How to Train Your Advisor: Steering Black-Box LLMs with ADVISOR MODELS" /><published>2026-11-28T00:00:00+00:00</published><updated>2026-11-28T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/"><![CDATA[<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795933409213.png" alt="" /></p>
+
+<p>same loop as my research: freeze a student LLM, and train an advisor model to feed prompts into the student model on how to approach the task.</p>
+
+<p>Only their goal is very different from mine: they want to improve performance of the student on the task. I’m interested in the resulting advisor model, and the task is a way of getting at the advisor model.</p>
+
+<p>They raise the good point that you can use closed-source models (e.g. gpt) as the student</p>
+
+<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795938506327.png" alt="" /></p>
+
+<ul>
+  <li>they also give multiple pieces of “advice” to the reader model, one message after each turn in a multi-turn agentic setting</li>
+</ul>
+
+<h1 id="experiments">Experiments</h1>
+
+<p>all their settings have really low sample size (like $100$ tasks), and as a result they have to do like 40 epochs for RL. Seems flawed. They also seem to not have a val set, only a test set.</p>
+
+<p>idea is just things where the base reader model shouldn’t know clearly the process for doing it.</p>
+
+<p>RuleArena Taxes: given an individual’s tax profile, calculate how much refund they should get</p>
+
+<p>SWE Agent Efficiency: spend fewer turns solving swe tasks</p>
+
+<p>MTOB: translating Kalamang into English</p>
+
+<h1 id="results">Results</h1>
+
+<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795996102264.png" alt="" /></p>
+
+<ul>
+  <li>definitely seems to help out the reader</li>
+</ul>
+
+<p><img src="/assets/img/distillations/how-to-train-your-advisor-steering-black-box-llms-with-advisor-models/img-1795996110491.png" alt="" /></p>
+
+<ul>
+  <li>transfers to different frontier readers</li>
+</ul>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[Advisor Models]]></summary></entry><entry><title type="html">Reinforcement Learning Teachers of Test Time Scaling</title><link href="https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling/" rel="alternate" type="text/html" title="Reinforcement Learning Teachers of Test Time Scaling" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-11-27T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/reinforcement-learning-teachers-of-test-time-scaling/"><![CDATA[<p>Idea: RL a model that’s good at producing thinking traces for the sole purpose of distilling into a student later</p>
 
 <p>You can use the solution (privileged information) to help come up with the thinking trace</p>
 
@@ -421,10 +459,4 @@ https://www.anthropic.com/research/emotion-concepts-function: take the diff-in-m
   <li>Humans actually don’t keep a coherent conversation for a very long time, unlike most frontier models</li>
 </ol>
 
-<p><img src="/assets/img/distillations/persimmon/img-1793651112475.png" alt="" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[persimmon]]></summary></entry><entry><title type="html">Modular Manifolds</title><link href="https://chrisg777.github.io/blog/2026/modular-manifolds/" rel="alternate" type="text/html" title="Modular Manifolds" /><published>2026-10-28T00:00:00+00:00</published><updated>2026-10-28T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/modular-manifolds</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/modular-manifolds/"><![CDATA[<p>written by the author of deriving Muon</p>
-
-<p>Instead of forcing the gradient update to be all singular-values 1, what if you instead keep the weights on a manifold of all singular-values 1, and make the update steps tangent to that manifold and project back down to it?</p>
-
-<p><img src="/assets/img/distillations/modular-manifolds/img-1793227072975.png" alt="" /></p>
-
-<p>And modular manifolds is the idea that you can choose a different manifold and norm for each layer, and compose them with the composed manifold just being their cartesian product, and the composed norm being the max of the individual norms, and theoretically figure out what the individual learning rates for each layer should be</p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[Modular Manifolds]]></summary></entry></feed>
+<p><img src="/assets/img/distillations/persimmon/img-1793651112475.png" alt="" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[persimmon]]></summary></entry></feed>

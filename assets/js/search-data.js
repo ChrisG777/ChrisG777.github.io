@@ -23,7 +23,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-thought-branches-interpreting-llm-reasoning-requires-resampling",
+        },{id: "post-rumifold-teaching-an-llm-to-natively-fold-proteins-and-reason-about-their-function",
+        
+          title: "RumiFold: Teaching an LLM to Natively Fold Proteins and Reason About Their Function...",
+        
+        description: "protein folding LLM",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/rumifold-teaching-an-llm-to-natively-fold-proteins-and-reason-about-their-functi/";
+          
+        },
+      },{id: "post-prover-verifier-games-improve",
+        
+          title: "Prover-Verifier Games Improve",
+        
+        description: "Prover Verifier Legibility",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/prover-verifier-games-improve/";
+          
+        },
+      },{id: "post-thought-branches-interpreting-llm-reasoning-requires-resampling",
         
           title: "Thought Branches: Interpreting LLM Reasoning Requires Resampling",
         
@@ -104,7 +126,7 @@ ninja.data = [{
         
           title: "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors",
         
-        description: "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors",
+        description: "Rl-induced motivated reasoning",
         section: "Posts",
         handler: () => {
           

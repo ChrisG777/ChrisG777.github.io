@@ -2,7 +2,7 @@
 layout: post
 title: "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors "
 date: 2026-11-10
-description: "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors "
+description: Rl-induced motivated reasoning
 tags: [partial-read]
 categories: [distillation]
 giscus_comments: false

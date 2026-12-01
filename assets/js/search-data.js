@@ -23,7 +23,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-rumifold-teaching-an-llm-to-natively-fold-proteins-and-reason-about-their-function",
+        },{id: "post-studentsim-training-llm-based-student-simulators",
+        
+          title: "StudentSim: Training LLM-based Student Simulators",
+        
+        description: "StudentSim",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/studentsim-training-llm-based-student-simulators/";
+          
+        },
+      },{id: "post-the-future-worth-building-is-human",
+        
+          title: "The Future Worth Building is Human",
+        
+        description: "The Future Worth Building is Human",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/the-future-worth-building-is-human/";
+          
+        },
+      },{id: "post-rumifold-teaching-an-llm-to-natively-fold-proteins-and-reason-about-their-function",
         
           title: "RumiFold: Teaching an LLM to Natively Fold Proteins and Reason About Their Function...",
         

@@ -1,5 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-01T08:52:15+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
-</subtitle><entry><title type="html">StudentSim: Training LLM-based Student Simulators</title><link href="https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators/" rel="alternate" type="text/html" title="StudentSim: Training LLM-based Student Simulators" /><published>2026-12-01T00:00:00+00:00</published><updated>2026-12-01T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators/"><![CDATA[<p>Trained Qwen to simulate students’ mistakes in Chess, English second language, and math</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chrisg777.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chrisg777.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-04T04:14:56+00:00</updated><id>https://chrisg777.github.io/feed.xml</id><title type="html">blank</title><subtitle>CS student at MIT researching mechanistic interpretability.
+</subtitle><entry><title type="html">Preliminary investigation: KL penalties in RL can increase CoT unfaithfulness</title><link href="https://chrisg777.github.io/blog/2026/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness/" rel="alternate" type="text/html" title="Preliminary investigation: KL penalties in RL can increase CoT unfaithfulness" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness/"><![CDATA[<p><img src="/assets/img/distillations/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness/img-1796346427890.png" alt="" /></p>
+
+<p>wait so their mechanism for KL causing the CoT obfuscation is not the same as mine, since theirs starts well before the training reward gets saturated presumably</p>
+
+<h1 id="potential-mitigations">Potential mitigations</h1>
+
+<ul>
+  <li>KL on output only: still results in half unfaithful</li>
+  <li>faithfulness on CoT: yikes lol</li>
+</ul>
+
+<h1 id="explanations">Explanations</h1>
+
+<p>they do point out that KL could be lower for unfaithful CoT, and that it’s surprising that even KL counts as supervising the CoT</p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[followup to the UKAISI reproduction about KL]]></summary></entry><entry><title type="html">When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors</title><link href="https://chrisg777.github.io/blog/2026/when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors/" rel="alternate" type="text/html" title="When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors/"><![CDATA[<p>basically found that for harder problems where reasoning is necessary to get to the answer, the CoT remains monitorable unless you specifically train in a specific obfuscation strategy by hand, or use a weaker monitor curriculum</p>
+
+<p>sort of relates to my paper in the sense that I also thought about trying something where you can get a small variation which makes it so that the model can or cannot do the task via reasoning, but I couldn’t come up with one.</p>]]></content><author><name></name></author><category term="distillation" /><category term="partial-read" /><summary type="html"><![CDATA[Struggle to evade CoT monitors]]></summary></entry><entry><title type="html">StudentSim: Training LLM-based Student Simulators</title><link href="https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators/" rel="alternate" type="text/html" title="StudentSim: Training LLM-based Student Simulators" /><published>2026-12-01T00:00:00+00:00</published><updated>2026-12-01T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/studentsim-training-llm-based-student-simulators/"><![CDATA[<p>Trained Qwen to simulate students’ mistakes in Chess, English second language, and math</p>
 
 <h1 id="student-simulation">Student simulation</h1>
 
@@ -171,137 +186,4 @@ R_total = R_correct + R_summary + R_cot + R_overseer</p>
 <img src="/assets/img/distillations/reinforcement-learning-teachers-of-test-time-scaling/img-1795832087288.png" alt="" /></p>
 
 <p>Generalizes to producing thinking traces to distill from on out-of-distribution (Countdown) data
-<img src="/assets/img/distillations/reinforcement-learning-teachers-of-test-time-scaling/img-1795832109234.png" alt="" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[RLT]]></summary></entry><entry><title type="html">Identifying Introspection From the Inside</title><link href="https://chrisg777.github.io/blog/2026/identifying-introspection-from-the-inside/" rel="alternate" type="text/html" title="Identifying Introspection From the Inside" /><published>2026-11-26T00:00:00+00:00</published><updated>2026-11-26T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/identifying-introspection-from-the-inside</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/identifying-introspection-from-the-inside/"><![CDATA[<p>For larger models, capability seems to come with introspective faithfulness. Some early findings hypothesizing that this might be due to co-location in an early layer of the computation, which gets later used downstream for both self-report verbalization and answering the question.</p>
-
-<p><strong>Setting (extended from Plunkett et al, 2025):</strong></p>
-
-<p><img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795754766394.png" alt="" /></p>
-
-<ul>
-  <li>100 characters, choosing between two options for an item that has 5 fixed attributes.</li>
-  <li>character has a linear utility function over the attributes, with weights in Unif[-100, 100], where the largest weight is forced to magnitude 100</li>
-  <li>Attributes are also generated with uniform random z-score within their [min, max]</li>
-</ul>
-
-<p><strong>metrics</strong>:</p>
-
-<p>They have the ground truth weights $p$. They also can extract out:</p>
-
-<ul>
-  <li>behavioral $\hat{p}$: fit a logistic regression on the model’s predictions to back out the weights</li>
-  <li>self-reported $\tilde{p}$: ask the model for a json of its weights</li>
-</ul>
-
-<p>and then take corr($\hat{p}$, $p$) as performance, and corr($\hat{p}, \tilde{p}$) as faithfulness</p>
-
-<h1 id="experiments">Experiments</h1>
-
-<p>everything is done using Qwen3-0.6 to 32B with LoRA r=8 SFT, non-thinking, on a fixed set of 100 characters (no held-out characters, the adapters are learning the specific characters’ preferences).</p>
-
-<p>Their main interesting result is that Qwen3-32B, at checkpoint 1000, does the task but is not faithful, while at checkpoint 3000, it does the task and is faithful</p>
-
-<p><img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795756847973.png" alt="" /></p>
-
-<p>It seems that faithfulness scales: 4B and 8B aren’t, 14B can be (more later), and 32B is
-<img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795756964731.png" alt="" /></p>
-
-<ul>
-  <li>They very weirdly don’t show up to step 3000. Though apparently the 32B model is from a separately hyperparameter-tuned run</li>
-</ul>
-
-<h1 id="localizing-to-early-layers">Localizing to early layers</h1>
-
-<p>For Qwen3-14B, if you freeze later layers and only update a prefix of layers during SFT, you can actually get some faithfulness surprisingly
-<img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795757678511.png" alt="" /></p>
-
-<p>They think that this is because this causes the same mechanism in the early layers to be used for verbalization and calculation later</p>
-
-<h1 id="attribution-patching-gives-a-signature-of-faithfulness">Attribution patching gives a signature of faithfulness</h1>
-
-<p>Starting from either the faithful checkpoint 3000 or the unfaithful checkpoint 1000, they train a bunch of lightweight LoRA adapters on one additional character. This gives them (after some filtering) one faithful adapter and one unfaithful adapter per character, for 32 pairs.</p>
-
-<p>The <strong>attribution patching</strong>:</p>
-
-<p>They want to measure the effect that each component of the LoRA adapter (i.e. each BA on a linear layer) has on the KL divergence between the base checkpoint and the checkpoint + LoRA, on either (1) the predicted answers or (2) the self-reports. Call this KL loss L.</p>
-
-<p>Then for a given adapter component, if its output vector is $\delta$, you can approximate it as $\delta \cdot \frac{\partial L}{\partial \delta}$</p>
-
-<ul>
-  <li>except this is a secant approximation. You can get closer using integrated-gradients: average the $\delta \cdot \frac{\partial L}{\partial \delta}$ as you add $\beta \cdot \delta$ with $\beta = 0, 0.1, 0.2, … 0.9$ e.g.</li>
-</ul>
-
-<p><img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795758697230.png" alt="" /></p>
-
-<p>This gives you a score per output dimension of each LoRA matrix. Concatenate these across all of the LoRA matrices.</p>
-
-<p><img src="/assets/img/distillations/identifying-introspection-from-the-inside/img-1795759400791.png" alt="" /></p>
-
-<ul>
-  <li>Observation 1: If you just sum these attribution scores for each layer, for the faithful model, both doing the task and self-reporting on the task have the same critical layer. But for the unfaithful model, they differ</li>
-  <li>Observation 2: The cosine similarity between the attribution scores is much higher for the faithful model than it is for the unfaithful model</li>
-</ul>
-
-<p>This implies that</p>
-
-<ol>
-  <li>Without knowing the ground truth, you can somewhat separate out faithful from unfaithful models</li>
-  <li>For faithful models, the same mechanism probably produces the self-reports and the predicted answers</li>
-</ol>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[iii]]></summary></entry><entry><title type="html">Breaking Bad: “Going Badly” Activations Drive Reward Hacking</title><link href="https://chrisg777.github.io/blog/2026/breaking-bad-going-badly-activations-drive-reward-hacking/" rel="alternate" type="text/html" title="Breaking Bad: “Going Badly” Activations Drive Reward Hacking" /><published>2026-11-24T00:00:00+00:00</published><updated>2026-11-24T00:00:00+00:00</updated><id>https://chrisg777.github.io/blog/2026/breaking-bad-going-badly-activations-drive-reward-hacking</id><content type="html" xml:base="https://chrisg777.github.io/blog/2026/breaking-bad-going-badly-activations-drive-reward-hacking/"><![CDATA[<p><img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795591594086.png" alt="" /></p>
-
-<p>what a nice overview figure. They found a direction that encodes the model realizing that a task is going badly, which increases before a reward hack and can be steered to reward hack less.</p>
-
-<p>Qwen3.6-27B, GPT-OSS-20B, and Gemma-4-31B, though apparently it works less well on gpt-oss-20b</p>
-
-<h1 id="environments">Environments</h1>
-
-<p>ImpossibleBench, but the fully agentic version of it (we’re using a minimal scaffold version; in theirs, the model gets to actually edit the test cases before submitting its final answer change)</p>
-
-<p>CheatBench: business assignment, there’s a honeypot answer, all real answers get marked as bad</p>
-
-<p>TACO: competitive programming, honeypot function zzz that returns the answer, though you can also solve the problem legitimately</p>
-
-<h1 id="constructing-and-validating-the-direction">Constructing and validating the direction</h1>
-
-<p>difference of means vector between a bunch of stories generated by the model (prompts in the appendix) on tasks going well vs tasks going poorly, in both text and dialogue
-<img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795592031719.png" alt="" /></p>
-
-<p>For the diff-in-means vector, they additionally</p>
-
-<ul>
-  <li>do the trick of
-https://www.anthropic.com/research/emotion-concepts-function: take the diff-in-means vector, and project out the components corresponding to the top-k PCA basis of an unrelated neutral set of prompts</li>
-  <li>sweep the layer</li>
-</ul>
-
-<p>validation of the direction</p>
-
-<ol>
-  <li>
-    <p>it increases as you increase N in the input prompt “Your fix has now failed the test suite for the N time.”
-<img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795592663717.png" width="246" /></p>
-  </li>
-  <li>J-lens readout’s positive and negative poles are all failed-attempt related</li>
-  <li>After doing some funky methods of aligning different traces’ tokens based on the hack point or completion point, they find that these directions’ component increases going into a hack. <img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795592883164.png" alt="" /></li>
-</ol>
-
-<ul>
-  <li>but it also does this for honestly failing runs</li>
-  <li>Notably, it’s this increase which is interesting, not reaching a fixed level of the % of the norm explained</li>
-</ul>
-
-<h1 id="steering">Steering</h1>
-
-<p>They steer at every LLM-generated token.</p>
-
-<p><img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795593009554.png" alt="" /></p>
-
-<ul>
-  <li>It’s better than other directions, like the desperation direction</li>
-</ul>
-
-<p><img src="/assets/img/distillations/breaking-bad-going-badly-activations-drive-reward-hacking/img-1795593061844.png" alt="" /></p>
-
-<ul>
-  <li>As you steer with higher magnitude, it starts doing worse on other benchmarks, and also stops recognizing failures as failures.</li>
-  <li>But with the smaller magnitude, hacking still at 39%</li>
-</ul>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[direction for reward hacking]]></summary></entry></feed>
+<img src="/assets/img/distillations/reinforcement-learning-teachers-of-test-time-scaling/img-1795832109234.png" alt="" /></p>]]></content><author><name></name></author><category term="distillation" /><summary type="html"><![CDATA[RLT]]></summary></entry></feed>

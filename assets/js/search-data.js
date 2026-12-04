@@ -23,7 +23,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-studentsim-training-llm-based-student-simulators",
+        },{id: "post-when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors",
+        
+          title: "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+        
+        description: "Struggle to evade CoT monitors",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors/";
+          
+        },
+      },{id: "post-preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness",
+        
+          title: "Preliminary investigation: KL penalties in RL can increase CoT unfaithfulness",
+        
+        description: "followup to the UKAISI reproduction about KL",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness/";
+          
+        },
+      },{id: "post-studentsim-training-llm-based-student-simulators",
         
           title: "StudentSim: Training LLM-based Student Simulators",
         

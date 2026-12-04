@@ -1458,16 +1458,6 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/the_godfather/";
-            },},{id: "projects-phoneme-bridges",
-          title: 'Phoneme Bridges',
-          description: "We augment textual data with phonetic information in order to improve cross-lingual transfer from Hindi, a high-resource language, to Urdu, a low-resource language that shares many words but with a different written script. Done as a group project for 6.8611 Natural Language Processing.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/phoneme-bridges/";
-            },},{id: "projects-team-leduc-poker",
-          title: 'Team Leduc Poker',
-          description: "We used multi-agent learning algorithms to find a correlated equilibrium of the Team Leduc Hold&#39;em game, a variant of Leduc poker where players 1 &amp; 3 and players 2 &amp; 4 play as a team without being able to communicate privately during the game. We submitted our strategies as part of the poker competition for MIT 6.S890 Multiagent Learning and got 2nd place.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/team-leduc-poker/";
             },},{id: "teachings-data-science-fundamentals",
           title: 'Data Science Fundamentals',
           description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",

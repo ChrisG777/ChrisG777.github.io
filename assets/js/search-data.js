@@ -16,13 +16,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/reading-notes/";
           },
-        },{id: "nav-blog",
-          title: "blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/blog/";
-          },
         },{id: "post-when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors",
         
           title: "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",

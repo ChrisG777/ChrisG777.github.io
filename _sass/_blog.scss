@@ -166,42 +166,21 @@
   }
 }
 
-// Serif type for the blog listing and blog posts
+// Serif type for the blog listing and blog post titles
 .blog-serif {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 400;
+}
 
-  strong,
-  b {
-    font-weight: 700;
-  }
+.blog-heading,
+.blog-post .post-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 
-  .post-title,
-  .blog-heading {
-    font-family: inherit;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .post-header {
-    margin-bottom: 2rem;
-  }
-
-  .post-content {
-    font-size: 1.1rem;
-    line-height: 1.7;
-  }
-
-  .post-content h2,
-  .post-content h3 {
-    font-family: inherit;
-    font-weight: 600;
-  }
-
-  code,
-  pre {
-    font-size: 0.85em;
-  }
+.blog-post .post-header {
+  margin-bottom: 2rem;
 }
 
 .blog-heading {

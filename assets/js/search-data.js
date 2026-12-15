@@ -16,7 +16,25 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/reading-notes/";
           },
-        },{id: "post-when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors",
+        },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-dissociated-reasoning-rl-can-make-a-model-39-s-answer-contradict-its-own-chain-of-thought",
+        
+          title: "Dissociated Reasoning: RL Can Make a Model&#39;s Answer Contradict Its Own Chain of...",
+        
+        description: "After RL with a KL penalty, a model&#39;s final answer can contradict its own chain of thought. We trace the circuit, find the cause, and propose a fix.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dissociated-reasoning/";
+          
+        },
+      },{id: "post-when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors",
         
           title: "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
         

@@ -165,3 +165,77 @@
     }
   }
 }
+
+// Serif type for the blog listing and blog posts
+.blog-serif {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 400;
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  .post-title,
+  .blog-heading {
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+  }
+
+  .post-content {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .post-content h2,
+  .post-content h3 {
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  code,
+  pre {
+    font-size: 0.85em;
+  }
+}
+
+.blog-heading {
+  font-size: 2.5rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.blog-list {
+  margin: 0 0 40px;
+  padding: 0;
+
+  li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .blog-list-title {
+    color: var(--global-text-color);
+    font-size: 1.25rem;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  .blog-list-date {
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}

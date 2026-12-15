@@ -4,7 +4,7 @@ title: Extending Tandem RLVR for training models to have legible outputs
 date: 2026-10-18
 description: Partially replicating Tandem RLVR and testing whether it generalizes to bigger capability gaps, coding, and elegant-vs-bashy math
 tags: []
-categories: [blog]
+categories: []
 giscus_comments: false
 related_posts: false
 ---

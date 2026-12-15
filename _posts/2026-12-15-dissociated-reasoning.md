@@ -346,7 +346,6 @@ funded it. We thank Gene Yang for helpful discussion.
   title        = {Dissociated Reasoning: {RL} Can Make a Model's Answer Contradict Its Own Chain of Thought},
   author       = {Ge, Chris and Morosini, Alessandro},
   year         = {2026},
-  month        = dec,
   howpublished = {Blog post},
   url          = {https://chrisg777.github.io/blog/2026/dissociated-reasoning/},
 }

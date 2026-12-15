@@ -5,6 +5,7 @@ date: 2026-12-15
 description: After RL with a KL penalty, a model's final answer can contradict its own chain of thought. We trace the circuit, find the cause, and propose a fix.
 tags: []
 categories: [blog]
+authors: [Chris Ge, Alessandro Morosini]
 giscus_comments: false
 related_posts: false
 ---

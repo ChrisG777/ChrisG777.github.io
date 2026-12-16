@@ -280,7 +280,7 @@ that phase 3 needs only the reward while phase 4 needs the KL penalty
 With our newfound knowledge from [Figure 7](#figure-7), we can address where exactly the KL penalty goes wrong and causes dissociated reasoning. In a group whose rollouts all earn the same reward, the reward
 term of the advantage is zero, so the only thing that trains on that group is the KL penalty. Once the training reward
 saturates, most groups are like this, and the penalty alone pulls the reasoning back toward the base model's (phase 2),
-which is what lets the answer come apart from the reasoning. Guided by this, we can fix the penalty in a principled, minimal way: drop the KL penalty on groups whose rollouts all earn the same reward. For rollout
+which is what lets the answer come apart from the reasoning. Guided by this, we can fix the penalty in a principled, minimal way: drop the KL penalty on groups whose rollouts all earn the same reward. The intuition is that the KL penalty is a regularizer on the reward update, so a group that gives no reward update leaves nothing to regularize. For rollout
 $$i$$ in group $$g$$,
 
 $$A_{i,t} = \begin{cases} R_i - \bar R_g + \beta(\bar\delta - \delta_{i,t}) & \text{if the rewards in group } g \text{ differ,} \\ 0 & \text{if every rollout in group } g \text{ earns the same reward.} \end{cases}$$
